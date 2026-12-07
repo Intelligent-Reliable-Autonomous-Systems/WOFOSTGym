@@ -1,18 +1,18 @@
 AgroManagement:
     Site:
-        latitude: 50
+        latitude: 52
         longitude: 5
-        year: 1984
+        year: 2023
     SoilCalendar:
         soil_name: oregon
         soil_variation: oregon_3
-        soil_start_date: 1985-02-01
-        soil_end_date: 1985-10-01
+        soil_start_date: 2023-01-01
+        soil_end_date: 2023-10-01
     CropCalendar:
         crop_name: barley
         crop_variety: barley_1
-        crop_start_date: 1985-02-01
+        crop_start_date: 2023-01-01
         crop_start_type: sowing
-        crop_end_date: 1985-10-01
+        crop_end_date: 2023-10-01
         crop_end_type: death
         max_duration: 365

@@ -3,22 +3,23 @@ from the NPK_Env Gym Environment
 
 Written by Will Solow, 2024"""
 
-import os
+import copy
 import datetime
-from datetime import date
+import os
 from collections import deque
-import numpy as np
-import yaml, copy
-import gymnasium as gym
+from datetime import date
 
-from pcse_gym.args import NPK_Args
-from pcse_gym import exceptions as exc
-from pcse_gym import utils
+import gymnasium as gym
+import numpy as np
 import pygame
+import yaml
+from pcse.engine import Wofost8Engine
 
 import pcse
-from pcse.engine import Wofost8Engine
 from pcse import NASAPowerWeatherDataProvider
+from pcse_gym import exceptions as exc
+from pcse_gym import utils
+from pcse_gym.args import NPK_Args
 from pcse_gym.envs.render import render as render_env
 
 
@@ -35,7 +36,7 @@ class NPK_Env(gym.Env):
     K = 2  # Potassium action
     I = 3  # Irrigation action
 
-    WEATHER_YEARS = [1984, 2019]
+    WEATHER_YEARS = [1984, 2023]
     MISSING_YEARS = []
     grape_env = False
 
@@ -300,7 +301,7 @@ class NPK_Env(gym.Env):
             action: integer
         """
         if isinstance(action, dict):
-            msg = f"Action must be of type `int` but is of type `dict`. Wrap environment in `pcse_gym.wrappers.NPKDictActionWrapper` before proceeding."
+            msg = "Action must be of type `int` but is of type `dict`. Wrap environment in `pcse_gym.wrappers.NPKDictActionWrapper` before proceeding."
             raise Exception(msg)
 
         if isinstance(action, np.ndarray):
@@ -444,7 +445,7 @@ class NPK_Env(gym.Env):
         weather_vars = []
         noise_scale = np.linspace(start=self.forecast_noise[0], stop=self.forecast_noise[1], num=self.forecast_length)
 
-        for i in range(0, self.forecast_length):
+        for i in range(self.forecast_length):
             weather = self._get_weather_day(date + datetime.timedelta(i))
 
             weather += np.random.normal(size=len(weather)) * weather * noise_scale[i]
@@ -883,7 +884,7 @@ class Multi_NPK_Env(gym.Env):
             action: integer
         """
         if isinstance(action, dict):
-            msg = f"Action must be of type `int` but is of type `dict`. Wrap environment in `pcse_gym.wrappers.NPKDictActionWrapper` before proceeding."
+            msg = "Action must be of type `int` but is of type `dict`. Wrap environment in `pcse_gym.wrappers.NPKDictActionWrapper` before proceeding."
             raise Exception(msg)
 
         if isinstance(action, np.ndarray):
@@ -1031,7 +1032,7 @@ class Multi_NPK_Env(gym.Env):
         weather_vars = []
         noise_scale = np.linspace(start=self.forecast_noise[0], stop=self.forecast_noise[1], num=self.forecast_length)
 
-        for i in range(0, self.forecast_length):
+        for i in range(self.forecast_length):
             weather = self._get_weather_day(date + datetime.timedelta(i))
 
             weather += np.random.normal(size=len(weather)) * weather * noise_scale[i]

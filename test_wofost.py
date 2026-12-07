@@ -9,12 +9,12 @@ To run: python3 test_wofost.py --save-folder <folder> --data-file <name>
 
 import numpy as np
 import tyro
+from pcse_gym.envs.wofost_base import Harvest_NPK_Env, Plant_NPK_Env
 
 import pcse_gym
-import pcse_gym.policies as policies
-from pcse_gym.envs.wofost_base import Plant_NPK_Env, Harvest_NPK_Env
 import utils
-import data_plotting.vis_data as vis_data
+from data_plotting import vis_data
+from pcse_gym import policies
 
 if __name__ == "__main__":
     args = tyro.cli(utils.Args)
@@ -29,7 +29,7 @@ if __name__ == "__main__":
     elif isinstance(env.unwrapped, Plant_NPK_Env):
         policy = policies.No_Action_Plant(env)
     else:
-        policy = policies.Interval_NW(env, amount=2, interval=1)
+        policy = policies.Interval_NW(env, amount=0, interval=1)
 
     obs, _ = env.reset()
 
@@ -41,6 +41,9 @@ if __name__ == "__main__":
     next_obs_arr = []
     dones_arr = []
 
+    import time
+
+    st = time.perf_counter()
     while not term:
         action = policy(obs)
         next_obs, rewards, term, trunc, _ = env.step(action)
@@ -54,7 +57,7 @@ if __name__ == "__main__":
         if term or trunc:
             obs, _ = env.reset()
             break
-
+    print(time.perf_counter() - st)
     env.close()
 
     obs_arr = np.array(obs_arr)

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="A Multi-Year Multi-Farm Crop Simulator for Learning Perennial and Annual Crop Management Strategies with RL.">
+  <meta name="keywords" content="WOFOST-Gym, WOFOST">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WOFOSTGym: A Crop Simulator for Learning Annual and Perennial Crop Management Strategies</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./static/images/wofost_icon.png">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="navbar-menu">
+    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+      <a class="navbar-item" href="https://intelligent-reliable-autonomous-systems.github.io/WOFOSTGym-Site/">
+      <span class="icon">
+          <i class="fas fa-home"></i>
+      </span>
+      </a>
+
+      <div class="navbar-item has-dropdown is-hoverable">
+        <a class="navbar-link">
+          More Research
+        </a>
+        <div class="navbar-dropdown">
+          <a class="navbar-item" href="https://github.com/Intelligent-Reliable-Autonomous-Systems/WOFOSTGym">
+            Repository
+          </a>
+          <a class="navbar-item" href="https://intelligent-reliable-autonomous-systems.github.io/WOFOSTGym-Site/">
+            WOFOSTGym
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">WOFOSTGym: A Crop Simulator for Learning Annual and Perennial Crop Management Strategies</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://intelligent-reliable-autonomous-systems.github.io/WOFOSTGym-Site/">William Solow, Sandhya Saisubramanian, Alan Fern</a><sup>1</sup>,</span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>Oregon State University</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- PDF Link. -->
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2502.19308"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper</span>
+                </a>
+              </span>
+
+              <!-- ArXiv Link-->
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2502.19308"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+
+              <!-- Video Link. -->
+               <!--
+              <span class="link-block">
+                <a href="https://www.youtube.com/watch?v=MrKrnHhk8IA"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-youtube"></i>
+                  </span>
+                  <span>Video</span>
+                </a>
+              </span> -->
+
+              <!-- Code Link. -->
+              <span class="link-block">
+                <a href="https://github.com/Intelligent-Reliable-Autonomous-Systems/WOFOSTGym"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code</span>
+                  </a>
+              </span>
+
+              <!-- Documentation Link. -->
+              <span class="link-block">
+                <a href="https://intelligent-reliable-autonomous-systems.github.io/WOFOSTGym-Docs/"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="far fa-images"></i>
+                  </span>
+                  <span>Documentation</span>
+                  </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <video id="teaser" autoplay muted loop playsinline height="100%">
+        <source src="./static/videos/jujube.mp4"
+                type="video/mp4">
+      </video>
+      <h2 class="subtitle has-text-centered">
+        <span class="dnerf">WOFOSTGym</span> simulates annual and perennial crop growth. 
+      </h2>
+    </div>
+  </div>
+</section>
+
+
+<section class="hero is-light is-small">
+  <div class="hero-body">
+    <div class="container">
+      <div id="results-carousel" class="carousel results-carousel">
+        <div class="item dvs">
+          <img src="./static/videos/DVS.png" alt="dvs" height="100%">
+        </div>
+        <div class="item wso">
+          <img src="./static/videos/WSO.png" alt="wso" height="100%">
+        </div>  
+        <div class="item wso">
+          <img src="./static/videos/NAVAIL.png" alt="navail" height="100%">
+        </div>  
+        <div class="item sm">
+          <img src="./static/videos/SM.png" alt="sm" height="100%">
+        </div>  
+        <div class="item rain">
+          <img src="./static/videos/RAIN.png" alt="rain" height="100%">
+        </div>  
+        <div class="item temp">
+          <img src="./static/videos/TEMP.png" alt="temp" height="100%">
+        </div>  
+        <div class="item irrad">
+          <img src="./static/videos/IRRAD.png" alt="irrad" height="100%">
+        </div>  
+      </div>
+      <h2 class="subtitle has-text-centered">
+        Visualize the evolution of seasonal crop and soil features.  
+      </h2>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+          We introduce WOFOSTGym, a novel crop simulation environment designed to train reinforcement learning (RL) agents to optimize agromanagement decisions 
+          for annual and perennial crops in single and multi-farm settings. Effective crop management requires optimizing yield and economic returns while 
+          minimizing environmental impact, a complex sequential decision-making problem well suited for RL. However, the lack of simulators for perennial 
+          crops in multi-farm contexts has hindered RL applications in this domain. Existing crop simulators also do not support multiple annual crops. 
+          WOFOSTGym addresses these gaps by supporting 23 annual crops and two perennial crops, enabling RL agents to learn diverse agromanagement strategies 
+          in multi-year, multi-crop, and multi-farm settings. Our simulator offers a suite of challenging tasks for learning under partial observability, 
+          non-Markovian dynamics, and delayed feedback. WOFOSTGym's standard RL interface allows researchers without agricultural expertise to explore a wide 
+          range of agromanagement problems. Our experiments demonstrate the learned behaviors across various crop varieties and soil types, highlighting WOFOSTGym's 
+          potential for advancing RL-driven decision support in agriculture.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Abstract. -->
+
+    <!-- Paper video. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Train RL Agents</h2>
+        <div class="publication-video">
+          <img src="./static/videos/ag_train.png" alt="ag_train" height="100%">
+        </div>
+      </div>
+    </div>
+    <!--/ Paper video. -->
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+
+    <div class="columns is-centered">
+
+      <!-- Visual Effects. -->
+      <div class="column">
+        <div class="content">
+          <h2 class="title is-3">Training</h2>
+          <p>
+            Using <i>WOFOSTGym</i> you can easily train RL agents with a command line argument that
+            supports a wide range of configuration. 
+          </p>
+          
+          <video id="training" autoplay controls muted loop playsinline height="100%">
+            <source src="./static/videos/train.mp4"
+                    type="video/mp4">
+          </video>
+      
+        </div>
+      </div>
+      <!--/ Visual Effects. -->
+
+      <!-- Matting. -->
+      <div class="column">
+        <h2 class="title is-3">Generating Data</h2>
+        <div class="columns is-centered">
+          <div class="column content">
+            <p>
+              <i>WOFOSTGym</i> also allows the user to generate data using RL or open-loop policies across 
+              years and locations for use with offline RL. 
+            </p>
+            
+            <video id="data" controls playsinline height="100%">
+              <source src="./static/videos/gen_data.mp4"
+                      type="video/mp4">
+            </video>
+          
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <!--/ Matting. -->
+
+    <!-- Animation. -->
+    <!-- Animation. -->
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h3 class="title is-4">Configuration Files</h3>
+        <div class="content has-text-justified">
+          <p>
+            All configuration files in <i>WOFOSTGym</i> are easy-to-read YAML files. The agromanagement file defines a crop
+            and site. WOFOSTGym comes with 25 crop and 3 site YAML files, while the agromanagement file is easy to configure
+            and requires no domain expertise for RL researchers.
+          </p>
+        </div>
+
+        <!-- Single 'columns' container for all images -->
+        <div class="columns is-vcentered is-centered">
+  
+          <div class="column is-3 has-text-centered">
+            <img src="./static/videos/crop.png" alt="crop"/>
+            <p>Agromanagement File</p>
+          </div>
+
+          <div class="column is-3 has-text-centered">
+            <img src="./static/videos/agro.png" alt="agro"/>
+            <p>Wheat File</p>
+          </div>
+
+          <div class="column is-3 has-text-centered">
+            <img src="./static/videos/site.png" alt="site"/>
+            <p class="is-bold">Oregon Site File</p>
+          </div>
+
+        </div> <!-- Closing 'columns' container -->
+        
+        <br/>
+      </div>
+    </div>
+
+
+      <!-- Visualizing. -->
+      <h3 class="title is-4">Compare the Effects of RL and Open-Loop Policies</h3>
+      <div class="content has-text-justified">
+        <p>
+          After training an RL policy, we visualize its actions and effects on crop and soil features. In the top row, we observe the actions (nitrogen,
+          phosphorus, potassium, and water) that the agent took during an episode. In the bottom row, we observe the effects of the actions on the 
+          Weight of the Storage Organs (WSO) and the Potassium Available (KAVAIL).
+        </p>
+      </div>
+      <div class="content has-text-centered image-container">
+        <img src="./static/videos/policy_yield_KAVAIL.png" alt="policy_kavail" height="100%">
+        <img src="./static/videos/policy_yield_WSO.png" alt="policy_wso" height="100%">
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@article{solow_wofostgym_2025,
+      title={WOFOSTGym: A Crop Simulator for Learning Annual and Perennial Crop Management Strategies},
+      author={William Solow and Sandhya Saisubramanian and Alan Fern},
+      year={2025},
+      eprint={2502.19308},
+      archivePrefix={arXiv},
+      primaryClass={cs.AI},
+      url={https://arxiv.org/abs/2502.19308},
+   }
+  </code></pre>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <a class="icon-link"
+         href="./static/videos/wofostgym_paper.pdf">
+        <i class="fas fa-file-pdf"></i>
+      </a>
+      <a class="icon-link" href="https://github.com/Intelligent-Reliable-Autonomous-Systems/WOFOSTGym" class="external-link" disabled>
+        <i class="fab fa-github"></i>
+      </a>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This website was built using the Nerfies <a
+            href="https://github.com/nerfies/nerfies.github.io">source code</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

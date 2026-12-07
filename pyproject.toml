@@ -34,7 +34,7 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://intelligent-reliable-autonomous-systems.github.io/WOFOSTGym-Site/"
+Homepage = "https://intelligent-reliable-autonomous-systems.github.io/WOFOSTGym/"
 Documentation = "https://intelligent-reliable-autonomous-systems.github.io/WOFOSTGym-Docs/"
 Repository = "https://github.com/Intelligent-Reliable-Autonomous-Systems/WOFOST-Gym"
 "Bug Tracker" = "https://github.com/Intelligent-Reliable-Autonomous-Systems/WOFOST-Gym"

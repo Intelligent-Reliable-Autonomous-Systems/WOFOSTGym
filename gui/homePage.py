@@ -5,12 +5,13 @@ Written by Mason Schuster, 2025
 """
 
 import sys
-from gui.envPage import EnvironmentPage
-from gui.notif import Notif
-from gui.genDataPage import ViewDataPage
 
-from PySide6.QtWidgets import QApplication, QWidget, QPushButton, QLineEdit, QVBoxLayout, QLabel, QHBoxLayout, QGroupBox
 from PySide6.QtCore import QSize, Qt
+from PySide6.QtWidgets import QApplication, QGroupBox, QHBoxLayout, QLabel, QLineEdit, QPushButton, QVBoxLayout, QWidget
+
+from gui.envPage import EnvironmentPage
+from gui.genDataPage import ViewDataPage
+from gui.notif import Notif
 
 SAVES_FOLDER_NAME = "saves"
 
@@ -184,7 +185,7 @@ class AboutPage(QWidget):
             """
             <div style='font-size: 13px; color: gray;'>
                 <p><a href='https://intelligent-reliable-autonomous-systems.github.io/WOFOSTGym-Docs/installation.html' style='color:#2a6bd6;'>Documentation</a></p>
-                <p><a href='https://intelligent-reliable-autonomous-systems.github.io/WOFOSTGym-Site/' style='color:#2a6bd6;'>Website</a></p>
+                <p><a href='https://intelligent-reliable-autonomous-systems.github.io/WOFOSTGym/' style='color:#2a6bd6;'>Website</a></p>
                 <p><a href='https://arxiv.org/abs/2502.19308' style='color:#2a6bd6;'>Research Paper</a></p>
                 <p><a href='https://github.com/Intelligent-Reliable-Autonomous-Systems/WOFOSTGym' style='color:#2a6bd6;'>GitHub Repository</a></p>
             </div>

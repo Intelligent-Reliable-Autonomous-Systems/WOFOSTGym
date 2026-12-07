@@ -11,7 +11,7 @@ https://intelligent-reliable-autonomous-systems.github.io/WOFOSTGym-Docs/
 
 See our website:
 
-https://intelligent-reliable-autonomous-systems.github.io/WOFOSTGym-Site/
+https://intelligent-reliable-autonomous-systems.github.io/WOFOSTGym/
 
 ### Citing
 ```bibtex

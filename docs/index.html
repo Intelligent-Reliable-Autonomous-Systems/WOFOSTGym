@@ -38,7 +38,7 @@
   </div>
   <div class="navbar-menu">
     <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
-      <a class="navbar-item" href="https://intelligent-reliable-autonomous-systems.github.io/WOFOSTGym-Site/">
+      <a class="navbar-item" href="https://intelligent-reliable-autonomous-systems.github.io/WOFOSTGym/">
       <span class="icon">
           <i class="fas fa-home"></i>
       </span>
@@ -52,7 +52,10 @@
           <a class="navbar-item" href="https://github.com/Intelligent-Reliable-Autonomous-Systems/WOFOSTGym">
             Repository
           </a>
-          <a class="navbar-item" href="https://intelligent-reliable-autonomous-systems.github.io/WOFOSTGym-Site/">
+          <a class="navbar-item" href="https://intelligent-reliable-autonomous-systems.github.io/WOFOSTGym-Docs/">
+            Documentation
+          </a>
+          <a class="navbar-item" href="https://intelligent-reliable-autonomous-systems.github.io/WOFOSTGym/">
             WOFOSTGym
           </a>
         </div>
@@ -70,8 +73,9 @@
         <div class="column has-text-centered">
           <h1 class="title is-1 publication-title">WOFOSTGym: A Crop Simulator for Learning Annual and Perennial Crop Management Strategies</h1>
           <div class="is-size-5 publication-authors">
-            <span class="author-block">
-              <a href="https://intelligent-reliable-autonomous-systems.github.io/WOFOSTGym-Site/">William Solow, Sandhya Saisubramanian, Alan Fern</a><sup>1</sup>,</span>
+            <span class="author-block">William Solow<sup>1</sup>,</span>
+            <span class="author-block">Sandhya Saisubramanian<sup>1</sup>,</span>
+            <span class="author-block">Alan Fern<sup>1</sup></span>
           </div>
 
           <div class="is-size-5 publication-authors">
@@ -82,7 +86,7 @@
             <div class="publication-links">
               <!-- PDF Link. -->
               <span class="link-block">
-                <a href="https://arxiv.org/abs/2502.19308"
+                <a href="https://arxiv.org/pdf/2502.19308"
                    class="external-link button is-normal is-rounded is-dark">
                   <span class="icon">
                       <i class="fas fa-file-pdf"></i>
@@ -130,10 +134,11 @@
                 <a href="https://intelligent-reliable-autonomous-systems.github.io/WOFOSTGym-Docs/"
                    class="external-link button is-normal is-rounded is-dark">
                   <span class="icon">
-                      <i class="far fa-images"></i>
+                      <i class="fas fa-book"></i>
                   </span>
                   <span>Documentation</span>
                   </a>
+              </span>
             </div>
 
           </div>
@@ -168,7 +173,7 @@
         <div class="item wso">
           <img src="./static/videos/WSO.png" alt="wso" height="100%">
         </div>  
-        <div class="item wso">
+        <div class="item navail">
           <img src="./static/videos/NAVAIL.png" alt="navail" height="100%">
         </div>  
         <div class="item sm">
@@ -215,7 +220,7 @@
     </div>
     <!--/ Abstract. -->
 
-    <!-- Paper video. -->
+    <!-- Train RL agents. -->
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
         <h2 class="title is-3">Train RL Agents</h2>
@@ -224,7 +229,7 @@
         </div>
       </div>
     </div>
-    <!--/ Paper video. -->
+    <!--/ Train RL agents. -->
   </div>
 </section>
 
@@ -234,7 +239,6 @@
 
     <div class="columns is-centered">
 
-      <!-- Visual Effects. -->
       <div class="column">
         <div class="content">
           <h2 class="title is-3">Training</h2>
@@ -250,9 +254,7 @@
       
         </div>
       </div>
-      <!--/ Visual Effects. -->
 
-      <!-- Matting. -->
       <div class="column">
         <h2 class="title is-3">Generating Data</h2>
         <div class="columns is-centered">
@@ -272,10 +274,7 @@
         </div>
       </div>
     </div>
-    <!--/ Matting. -->
 
-    <!-- Animation. -->
-    <!-- Animation. -->
     <div class="columns is-centered">
       <div class="column is-full-width">
         <h3 class="title is-4">Configuration Files</h3>
@@ -291,17 +290,17 @@
         <div class="columns is-vcentered is-centered">
   
           <div class="column is-3 has-text-centered">
-            <img src="./static/videos/crop.png" alt="crop"/>
+            <img src="./static/videos/agro.png" alt="Agromanagement configuration file"/>
             <p>Agromanagement File</p>
           </div>
 
           <div class="column is-3 has-text-centered">
-            <img src="./static/videos/agro.png" alt="agro"/>
-            <p>Wheat File</p>
+            <img src="./static/videos/crop.png" alt="Barley crop configuration file"/>
+            <p>Barley Crop File</p>
           </div>
 
           <div class="column is-3 has-text-centered">
-            <img src="./static/videos/site.png" alt="site"/>
+            <img src="./static/videos/site.png" alt="Oregon site configuration file"/>
             <p class="is-bold">Oregon Site File</p>
           </div>
 
@@ -312,7 +311,7 @@
     </div>
 
 
-      <!-- Visualizing. -->
+    <!-- Visualizing. -->
       <h3 class="title is-4">Compare the Effects of RL and Open-Loop Policies</h3>
       <div class="content has-text-justified">
         <p>
@@ -322,11 +321,10 @@
         </p>
       </div>
       <div class="content has-text-centered image-container">
-        <img src="./static/videos/policy_yield_KAVAIL.png" alt="policy_kavail" height="100%">
-        <img src="./static/videos/policy_yield_WSO.png" alt="policy_wso" height="100%">
+        <img src="./static/videos/policy_yield_WSO.png" alt="Policy actions and effect on WSO" height="100%">
+        <img src="./static/videos/policy_yield_KAVAIL.png" alt="Policy actions and effect on KAVAIL" height="100%">
       </div>
-    </div>
-    
+
   </div>
 </section>
 
@@ -334,16 +332,12 @@
 <section class="section" id="BibTeX">
   <div class="container is-max-desktop content">
     <h2 class="title">BibTeX</h2>
-    <pre><code>@article{solow_wofostgym_2025,
-      title={WOFOSTGym: A Crop Simulator for Learning Annual and Perennial Crop Management Strategies},
-      author={William Solow and Sandhya Saisubramanian and Alan Fern},
-      year={2025},
-      eprint={2502.19308},
-      archivePrefix={arXiv},
-      primaryClass={cs.AI},
-      url={https://arxiv.org/abs/2502.19308},
-   }
-  </code></pre>
+    <pre><code>@inproceedings{solow_wofostgym_2025,
+  title={WOFOSTGym: A Crop Simulator for Learning Annual and Perennial Crop Management Strategies},
+  author={Solow, William and Saisubramanian, Sandhya and Fern, Alan},
+  booktitle={Reinforcement Learning Conference (RLC) 2025},
+  year={2025}
+}</code></pre>
   </div>
 </section>
 
@@ -355,7 +349,7 @@
          href="./static/videos/wofostgym_paper.pdf">
         <i class="fas fa-file-pdf"></i>
       </a>
-      <a class="icon-link" href="https://github.com/Intelligent-Reliable-Autonomous-Systems/WOFOSTGym" class="external-link" disabled>
+      <a class="icon-link external-link" href="https://github.com/Intelligent-Reliable-Autonomous-Systems/WOFOSTGym">
         <i class="fab fa-github"></i>
       </a>
     </div>
